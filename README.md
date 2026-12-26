@@ -6,63 +6,76 @@ cd D:\dev\fin-swarm
 
 ### Fraud hides in the combination. So does intelligence.
 
-**One transaction. Nine signals. Three decisions: ALLOW, REVIEW, BLOCK. Every block comes with a reason.**
+**One transaction. Nine signals. Three decisions: ALLOW, REVIEW, or BLOCK. Every block is accompanied by a reason.**
 
 [CI](https://github.com/iamdevloperiii-coder/fin-swarm/actions/workflows/ci.yml/badge.svg)
+[Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+[FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+[scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+[Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
 ---
 
-## Checkpoint 1: The Lie
+## The Problem
 
-The first model scored **100%**.
+A fraudster rarely appears fraudulent in any single field. The amount seems
+ordinary, the hour unremarkable, the location plausible. It is only in
+combination that the pattern becomes unmistakable.
 
-Most people would have shipped it. Fin-Swarm asked: *why is it perfect?*
-Answer: distribution leakage. The test looked exactly like the training data.
+Fin-Swarm therefore reads nine weak signals together, as a swarm, and renders
+one considered decision within milliseconds.
 
-So hard cases were built: fraud that looks normal, normal that looks like fraud.
-The score fell to **ROC-AUC 0.588**. That fall was the real progress.
+## Checkpoint One: The Lie
 
-## Checkpoint 2: The Reason
+The first model scored **100 per cent**.
 
-SHAP was asked why the model blocks. Top signals: distance, velocity, amount.
-Weak signal: day of week. Missing signal: amount compared to the customer's
-own average. A Rs 95,000 spend means nothing alone. Against a Rs 500 average,
-it means everything.
+Most would have shipped it. Fin-Swarm instead asked why it was perfect.
+The answer was distribution leakage: the test resembled the training data
+too closely to constitute a genuine examination.
 
-`amount_ratio` and `is_night` were added. **ROC-AUC 0.588 to 0.619.**
-Small, measured, honest.
+Hard cases were consequently constructed, fraud that appears legitimate and
+legitimate behaviour that appears fraudulent. The score fell to
+**ROC-AUC 0.588**. That decline was the true progress.
 
-## Checkpoint 3: The Proof
+## Checkpoint Two: The Reason
 
-| Where | Result |
+SHAP was employed to establish why the model blocks a transaction. The
+strongest signals were distance, velocity, and amount; the weakest was the
+day of the week. More importantly, a signal was missing. An amount of
+Rs 95,000 signifies little in isolation. Set against a customer's customary
+average of Rs 500, it signifies a great deal.
+
+Two features were therefore introduced, `amount_ratio` and `is_night`, and
+performance rose to **ROC-AUC 0.619**. The improvement is modest, measured,
+and honestly reported.
+
+## Checkpoint Three: The Proof
+
+| Examination | Result |
 | --- | --- |
-| Hard eval, 5,000 cases, 2% fraud | ROC-AUC 0.619, PR-AUC 0.253, p95 59.3 ms |
-| Money | Rs 38,56,675 saved, 92.0% of fraud loss |
-| Real bank data, 284,807 transactions | ROC-AUC 0.8287, PR-AUC 0.5377 |
-| Tests | 15 passed |
-| CI | Tests + eval + Docker build, green on every push |
+| Hard-case evaluation, 5,000 cases at 2 per cent fraud | ROC-AUC 0.619, PR-AUC 0.253 |
+| Precision and recall at a threshold of 0.95 | 17.88 per cent and 49.00 per cent |
+| Latency, 95th percentile | 59.3 milliseconds |
+| Fraud loss prevented in evaluation | Rs 38,56,675, or 92.0 per cent |
+| Real banking data, 284,807 transactions | ROC-AUC 0.8287, PR-AUC 0.5377 |
+| Automated tests | 15 passed |
+| Continuous integration | Tests, evaluation, and Docker build on every push |
 
-Reports: [EVALS.md](EVALS.md) | [REAL_EVAL.md](REAL_EVAL.md) | [SHAP.md](SHAP.md) | [DEMO.md](DEMO.md)
+The full reports are available in [EVALS.md](EVALS.md),
+[REAL_EVAL.md](REAL_EVAL.md), [SHAP.md](SHAP.md), and [DEMO.md](DEMO.md).
 
-## Four Hats, One Repo
+## How It Thinks
 
-| Hat | Proof in this repo |
-| --- | --- |
-| AI Engineer | `eval.py`, `real_eval.py`, latency and PR-AUC numbers |
-| Data Scientist | `explain.py`, SHAP-driven `amount_ratio` feature |
-| DevOps Engineer | `Dockerfile`, GitHub Actions CI, 15 tests |
-| Forward Deployed Engineer | `DEMO.md`, a 2-minute customer demo script |
-
-## The Nine Signals
-
-Amount, amount ratio, hour, is night, day of week, international,
-transactions in 24h, 30-day average, distance from home.
-
-```json
-{
-  "amount": 95000, "hour": 3, "day_of_week": 6, "is_international": 1,
-  "num_transactions_last_24h": 25, "avg_amount_last_30d": 500,
-  "distance_from_home_km": 8000
-}<img width="505" height="652" alt="image" src="https://github.com/user-attachments/assets/a7c8dc31-5951-42a9-829e-63dbcbc243c5" />
+```mermaid
+flowchart LR
+    A[Transaction] --> B[Nine Risk Signals]
+    B --> C[Random Forest]
+    C --> D{Fraud Probability}
+    D -->|Low| E[ALLOW]
+    D -->|Medium| F[REVIEW]
+    D -->|High| G[BLOCK]
+    C --> S[SHAP Explanation]
+    A --> H[(SQLite Log)]
+    H --> I[SQL Copilot, SELECT Only]
