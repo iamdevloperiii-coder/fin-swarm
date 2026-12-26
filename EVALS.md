@@ -10,7 +10,7 @@ Cost: missed fraud = amount lost, false block = Rs 500.
 | Best threshold | 0.95 |
 | Precision | 17.88% |
 | Recall | 49.00% |
-| p95 latency | 69.9 ms |
+| p95 latency | 64.0 ms |
 | Saved | Rs 3,856,675 (92.0%) |
 
 Confusion: TP=49 FP=225 FN=51 TN=4675
