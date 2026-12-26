@@ -10,7 +10,7 @@ Cost model: missed fraud = full amount lost, false block = Rs 500 friction.
 | Best threshold | 0.55 |
 | Precision | 6.84% |
 | Recall | 91.00% |
-| p95 latency | 53.4 ms |
+| p95 latency | 54.8 ms |
 | Loss without system | Rs 9,304,347 |
 | Loss with Fin-Swarm | Rs 1,155,394 |
 | Saved | Rs 8,148,953 (87.6%) |
