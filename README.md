@@ -4,61 +4,65 @@ cd D:\dev\fin-swarm
 
 # Fin-Swarm
 
-### A swarm of signals. One decision: ALLOW, REVIEW, or BLOCK.
+### Fraud hides in the combination. So does intelligence.
 
-**Real-time fraud detection API: FastAPI + Random Forest + SHAP explanations + safe read-only SQL copilot.**
+**One transaction. Nine signals. Three decisions: ALLOW, REVIEW, BLOCK. Every block comes with a reason.**
 
-![CI](https://github.com/iamdevloperiii-coder/fin-swarm/actions/workflows/ci.yml/badge.svg)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+[CI](https://github.com/iamdevloperiii-coder/fin-swarm/actions/workflows/ci.yml/badge.svg)
 
 </div>
 
 ---
 
-## The Problem
+## Checkpoint 1: The Lie
 
-A fraudster does not look like a fraudster in one field.
-He looks normal in amount, normal in time, normal in location.
+The first model scored **100%**.
 
-**Fraud hides in the combination.**
+Most people would have shipped it. Fin-Swarm asked: *why is it perfect?*
+Answer: distribution leakage. The test looked exactly like the training data.
 
-Fin-Swarm reads nine weak signals together, like a swarm, and turns them into one strong decision in milliseconds, with a reason for every block.
+So hard cases were built: fraud that looks normal, normal that looks like fraud.
+The score fell to **ROC-AUC 0.588**. That fall was the real progress.
 
-## Proof, Not Promises
+## Checkpoint 2: The Reason
 
-| Test | Result |
+SHAP was asked why the model blocks. Top signals: distance, velocity, amount.
+Weak signal: day of week. Missing signal: amount compared to the customer's
+own average. A Rs 95,000 spend means nothing alone. Against a Rs 500 average,
+it means everything.
+
+`amount_ratio` and `is_night` were added. **ROC-AUC 0.588 to 0.619.**
+Small, measured, honest.
+
+## Checkpoint 3: The Proof
+
+| Where | Result |
 | --- | --- |
-| Hard-case eval (5,000 cases, 2% fraud) | ROC-AUC 0.619, PR-AUC 0.253 |
-| Precision / Recall at threshold 0.95 | 17.88% / 49.00% |
-| Latency p95 | 59.3 ms |
-| Fraud loss saved in eval | Rs 38,56,675 (92.0%) |
-| Real dataset (284,807 transactions, 0.17% fraud) | ROC-AUC 0.8287, PR-AUC 0.5377 |
+| Hard eval, 5,000 cases, 2% fraud | ROC-AUC 0.619, PR-AUC 0.253, p95 59.3 ms |
+| Money | Rs 38,56,675 saved, 92.0% of fraud loss |
+| Real bank data, 284,807 transactions | ROC-AUC 0.8287, PR-AUC 0.5377 |
 | Tests | 15 passed |
-| CI | Green: tests + eval + Docker build on every push |
+| CI | Tests + eval + Docker build, green on every push |
 
-Full reports: [EVALS.md](EVALS.md) | [REAL_EVAL.md](REAL_EVAL.md) | [SHAP.md](SHAP.md) | [DEMO.md](DEMO.md)
+Reports: [EVALS.md](EVALS.md) | [REAL_EVAL.md](REAL_EVAL.md) | [SHAP.md](SHAP.md) | [DEMO.md](DEMO.md)
 
-## The Honest Story
+## Four Hats, One Repo
 
-The first eval scored 100%. That was distribution leakage, not intelligence.
-So hard cases were added: fraud that looks normal, normal that looks like fraud.
-ROC-AUC fell to 0.588. SHAP showed why: raw amount is weak, amount compared
-to the customer's own average is strong. The `amount_ratio` and `is_night`
-features were added, and ROC-AUC rose to 0.619, measured, not claimed.
+| Hat | Proof in this repo |
+| --- | --- |
+| AI Engineer | `eval.py`, `real_eval.py`, latency and PR-AUC numbers |
+| Data Scientist | `explain.py`, SHAP-driven `amount_ratio` feature |
+| DevOps Engineer | `Dockerfile`, GitHub Actions CI, 15 tests |
+| Forward Deployed Engineer | `DEMO.md`, a 2-minute customer demo script |
 
-## How It Thinks
+## The Nine Signals
 
-```mermaid
-flowchart LR
-    A[Transaction] --> B[9 Risk Signals]
-    B --> C[Random Forest]
-    C --> D{Fraud Probability}
-    D -->|Low| E[ALLOW]
-    D -->|Medium| F[REVIEW]
-    D -->|High| G[BLOCK]
-    C --> S[SHAP: Why?]
-    A --> H[(SQLite Log)]
-    H --> I[SQL Copilot]
+Amount, amount ratio, hour, is night, day of week, international,
+transactions in 24h, 30-day average, distance from home.
+
+```json
+{
+  "amount": 95000, "hour": 3, "day_of_week": 6, "is_international": 1,
+  "num_transactions_last_24h": 25, "avg_amount_last_30d": 500,
+  "distance_from_home_km": 8000
+}<img width="505" height="652" alt="image" src="https://github.com/user-attachments/assets/a7c8dc31-5951-42a9-829e-63dbcbc243c5" />
