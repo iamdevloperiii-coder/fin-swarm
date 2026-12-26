@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model.joblib"
 DB_PATH = BASE_DIR / "fraud.db"
 FEATURES = ["amount","hour","day_of_week","is_international",
-            "num_transactions_last_24h","avg_amount_last_30d","distance_from_home_km"]
+            "num_transactions_last_24h","avg_amount_last_30d","distance_from_home_km","amount_ratio","is_night"]
 
 def generate(n=50000, fraud_rate=0.02, seed=42):
     rng = np.random.default_rng(seed)
@@ -40,7 +40,10 @@ def generate(n=50000, fraud_rate=0.02, seed=42):
             "avg_amount_last_30d": avg,
             "distance_from_home_km": np.round(distance,2),
             "is_fraud": label}))
-    return pd.concat(rows).sample(frac=1, random_state=seed).reset_index(drop=True)
+    df = pd.concat(rows).sample(frac=1, random_state=seed).reset_index(drop=True)
+    df["amount_ratio"] = df["amount"] / (df["avg_amount_last_30d"] + 1)
+    df["is_night"] = ((df["hour"] <= 5) | (df["hour"] >= 23)).astype(int)
+    return df
 
 def init_db(df):
     conn = sqlite3.connect(DB_PATH)

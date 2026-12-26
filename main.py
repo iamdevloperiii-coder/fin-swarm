@@ -24,6 +24,8 @@ FEATURES = [
     "num_transactions_last_24h",
     "avg_amount_last_30d",
     "distance_from_home_km",
+    "amount_ratio",
+    "is_night",
 ]
 
 # Decision thresholds
@@ -182,7 +184,9 @@ def predict(tx: Transaction) -> PredictResponse:
         except FileNotFoundError as e:
             raise HTTPException(status_code=503, detail=str(e))
 
-    row = pd.DataFrame([{f: getattr(tx, f) for f in features}])
+    row = pd.DataFrame([{f: getattr(tx, f, 0) for f in features}])
+    row["amount_ratio"] = tx.amount / (tx.avg_amount_last_30d + 1)
+    row["is_night"] = 1 if (tx.hour <= 5 or tx.hour >= 23) else 0
     prob = float(model.predict_proba(row)[0][1])
     decision = decide(prob)
     return PredictResponse(

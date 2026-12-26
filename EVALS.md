@@ -5,14 +5,14 @@ Cost: missed fraud = amount lost, false block = Rs 500.
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | 0.588 |
-| PR-AUC | 0.355 |
+| ROC-AUC | 0.619 |
+| PR-AUC | 0.253 |
 | Best threshold | 0.95 |
-| Precision | 18.63% |
+| Precision | 17.88% |
 | Recall | 49.00% |
-| p95 latency | 66.4 ms |
-| Saved | Rs 3,862,175 (92.1%) |
+| p95 latency | 72.3 ms |
+| Saved | Rs 3,856,675 (92.0%) |
 
-Confusion: TP=49 FP=214 FN=51 TN=4686
+Confusion: TP=49 FP=225 FN=51 TN=4675
 
 Limitation: synthetic data, even hard cases are invented. Next proof step: real labelled dataset (IEEE-CIS / Kaggle credit card fraud).
