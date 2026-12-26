@@ -35,6 +35,8 @@ def temp_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         }
     )
     features = app_module.FEATURES
+    data["amount_ratio"] = data["amount"] / (data["avg_amount_last_30d"] + 1)
+    data["is_night"] = ((data["hour"] <= 5) | (data["hour"] >= 23)).astype(int)
     X = data[features]
     y = data["is_fraud"]
     model = RandomForestClassifier(n_estimators=20, random_state=42, class_weight="balanced")
