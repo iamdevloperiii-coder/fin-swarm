@@ -21,14 +21,14 @@ def generate(n=50000, fraud_rate=0.02, seed=42):
         if label == 0:
             amount = avg * rng.lognormal(mean=0, sigma=0.7, size=count)
             hour = rng.choice(range(24), size=count,
-                p=[.01,.01,.01,.01,.01,.02,.04,.06,.07,.07,.07,.07,.07,.07,.07,.06,.05,.04,.03,.03,.03,.03,.02,.02])
+                p=(lambda x:[i/sum(x) for i in x])([.01,.01,.01,.01,.01,.02,.04,.06,.07,.07,.07,.07,.07,.07,.07,.06,.05,.04,.03,.03,.03,.03,.02,.02]))
             intl = rng.binomial(1,0.05,count)
             velocity = rng.poisson(3,count)
             distance = rng.exponential(30,count)
         else:
             amount = avg * rng.uniform(3,80,count)
             hour = rng.choice(range(24), size=count,
-                p=[.09,.09,.09,.09,.07,.05,.03,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.03,.04,.05,.06,.07])
+                p=(lambda x:[i/sum(x) for i in x])([.09,.09,.09,.09,.07,.05,.03,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.02,.03,.04,.05,.06,.07]))
             intl = rng.binomial(1,0.6,count)
             velocity = rng.poisson(12,count)
             distance = rng.exponential(2000,count)

@@ -5,16 +5,16 @@ Cost model: missed fraud = full amount lost, false block = Rs 500 friction.
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | 0.877 |
-| PR-AUC | 0.122 |
-| Best threshold | 0.55 |
-| Precision | 6.84% |
-| Recall | 91.00% |
-| p95 latency | 50.3 ms |
+| ROC-AUC | 1.000 |
+| PR-AUC | 1.000 |
+| Best threshold | 0.9 |
+| Precision | 100.00% |
+| Recall | 100.00% |
+| p95 latency | 64.5 ms |
 | Loss without system | Rs 9,304,347 |
-| Loss with Fin-Swarm | Rs 1,155,394 |
-| Saved | Rs 8,148,953 (87.6%) |
+| Loss with Fin-Swarm | Rs 0 |
+| Saved | Rs 9,304,347 (100.0%) |
 
-Confusion at best threshold: TP=91 FP=1240 FN=9 TN=3660
+Confusion at best threshold: TP=100 FP=0 FN=0 TN=4900
 
 Limitation: synthetic data. Crore-level proof needs a real labelled dataset and live traffic.
