@@ -1,8 +1,20 @@
 # Fin-Swarm Evals
 
-- Test cases: 30 (15 fraud, 15 normal)
-- Accuracy: 50.00%
-- Precision: 50.00%
-- Recall: 100.00%
-- Confusion: TP=15 FP=15 TN=0 FN=0
-- Avg latency: 105.3 ms
+5000 cases, 2% fraud rate (realistic imbalance), seed=42.
+Cost model: missed fraud = full amount lost, false block = Rs 500 friction.
+
+| Metric | Value |
+|---|---|
+| ROC-AUC | 0.877 |
+| PR-AUC | 0.122 |
+| Best threshold | 0.55 |
+| Precision | 6.84% |
+| Recall | 91.00% |
+| p95 latency | 53.4 ms |
+| Loss without system | Rs 9,304,347 |
+| Loss with Fin-Swarm | Rs 1,155,394 |
+| Saved | Rs 8,148,953 (87.6%) |
+
+Confusion at best threshold: TP=91 FP=1240 FN=9 TN=3660
+
+Limitation: synthetic data. Crore-level proof needs a real labelled dataset and live traffic.
