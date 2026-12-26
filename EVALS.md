@@ -1,20 +1,18 @@
 # Fin-Swarm Evals
 
-5000 cases, 2% fraud rate (realistic imbalance), seed=42.
-Cost model: missed fraud = full amount lost, false block = Rs 500 friction.
+5000 cases, 2% fraud, seed=7. Includes hard cases: low-amount local daytime fraud and high-amount international travel (normal).
+Cost: missed fraud = amount lost, false block = Rs 500.
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | 1.000 |
-| PR-AUC | 1.000 |
-| Best threshold | 0.9 |
-| Precision | 100.00% |
-| Recall | 100.00% |
-| p95 latency | 66.1 ms |
-| Loss without system | Rs 9,304,347 |
-| Loss with Fin-Swarm | Rs 0 |
-| Saved | Rs 9,304,347 (100.0%) |
+| ROC-AUC | 0.588 |
+| PR-AUC | 0.355 |
+| Best threshold | 0.95 |
+| Precision | 18.63% |
+| Recall | 49.00% |
+| p95 latency | 66.4 ms |
+| Saved | Rs 3,862,175 (92.1%) |
 
-Confusion at best threshold: TP=100 FP=0 FN=0 TN=4900
+Confusion: TP=49 FP=214 FN=51 TN=4686
 
-Limitation: synthetic data. Crore-level proof needs a real labelled dataset and live traffic.
+Limitation: synthetic data, even hard cases are invented. Next proof step: real labelled dataset (IEEE-CIS / Kaggle credit card fraud).
